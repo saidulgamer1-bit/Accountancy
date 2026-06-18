@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accountancy Diary — Saathi Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF4E8;
+    --paper-2:#F3EADA;
+    --ink:#2E3548;
+    --sage:#8FA98A;
+    --sage-dark:#5E7A5B;
+    --terracotta:#E0917C;
+    --terracotta-dark:#C16E58;
+    --brown:#6B4F3B;
+    --gold:#C9A227;
+    --line:#d8cdb8;
+    --shadow: 0 10px 30px -10px rgba(60,45,25,0.25);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(110,90,60,0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+    color:var(--ink);
+    font-family:'Nunito Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vh 6vw 8vh;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, rgba(251,244,232,0) 60%, var(--paper) 100%);
+    pointer-events:none;
+  }
+
+  .binder{
+    position:absolute;
+    top:0; left:0; bottom:0;
+    width:54px;
+    background:repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 36px,
+      var(--terracotta) 36px,
+      var(--terracotta) 40px
+    );
+    opacity:0.18;
+  }
+
+  .tape{
+    position:absolute;
+    width:120px;
+    height:46px;
+    background:rgba(201,162,39,0.35);
+    border:1px solid rgba(201,162,39,0.4);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .tape.t1{ top:6%; left:12%; transform:rotate(-9deg); }
+  .tape.t2{ top:10%; right:10%; transform:rotate(7deg); }
+
+  .eyebrow{
+    font-family:'Nunito Sans', sans-serif;
+    font-weight:700;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--sage-dark);
+    background:rgba(143,169,138,0.15);
+    padding:6px 16px;
+    border-radius:999px;
+    border:1px solid rgba(143,169,138,0.35);
+    margin-bottom:1.6rem;
+  }
+
+  .hero h1{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:clamp(3.4rem, 10vw, 7.4rem);
+    line-height:0.95;
+    margin:0;
+    color:var(--brown);
+    text-shadow: 2px 2px 0 rgba(201,162,39,0.12);
+  }
+
+  .hero h1 .accent{
+    color:var(--terracotta-dark);
+    position:relative;
+  }
+
+  .hero .sub{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:clamp(1.05rem, 2vw, 1.35rem);
+    color:#5a5142;
+    max-width:540px;
+    margin:1.2rem auto 0;
+    line-height:1.55;
+  }
+
+  .meta-row{
+    display:flex;
+    gap:2.4rem;
+    margin-top:2.6rem;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .meta-item{
+    text-align:center;
+  }
+  .meta-item .num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.9rem;
+    color:var(--ink);
+    display:block;
+  }
+  .meta-item .lbl{
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--brown);
+    opacity:0.75;
+  }
+
+  .scroll-hint{
+    margin-top:3.4rem;
+    font-family:'Caveat', cursive;
+    font-size:1.3rem;
+    color:var(--sage-dark);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+  /* ---------- INTRO BAND ---------- */
+  .intro{
+    max-width:760px;
+    margin:0 auto;
+    padding:2rem 6vw 5rem;
+    text-align:center;
+  }
+  .intro p{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    line-height:1.8;
+    color:#43392c;
+  }
+  .stitch{
+    width:120px;
+    height:2px;
+    margin:2.4rem auto;
+    background-image: repeating-linear-gradient(to right, var(--terracotta) 0 10px, transparent 10px 18px);
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{
+    padding: 1rem 5vw 7rem;
+  }
+
+  .section-head{
+    text-align:center;
+    margin-bottom:3rem;
+  }
+  .section-head .kicker{
+    font-family:'Nunito Sans';
+    font-weight:700;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:0.7rem;
+    color:var(--terracotta-dark);
+  }
+  .section-head h2{
+    font-family:'Caveat', cursive;
+    font-size:clamp(2.4rem,5vw,3.6rem);
+    color:var(--brown);
+    margin:0.3rem 0 0;
+  }
+
+  .filter-row{
+    display:flex;
+    justify-content:center;
+    gap:0.6rem;
+    flex-wrap:wrap;
+    margin:1.8rem 0 3rem;
+  }
+  .filter-btn{
+    font-family:'Nunito Sans';
+    font-weight:700;
+    font-size:0.82rem;
+    padding:8px 18px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--paper-2);
+    color:var(--brown);
+    cursor:pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-btn:hover{ border-color:var(--terracotta); }
+  .filter-btn.active{
+    background:var(--terracotta);
+    color:#fff8f0;
+    border-color:var(--terracotta);
+  }
+
+  .corkboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:2.1rem 1.6rem;
+    max-width:1400px;
+    margin:0 auto;
+  }
+
+  .card{
+    position:relative;
+    background:#fff;
+    padding:14px 14px 46px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transform:rotate(var(--rot,0deg));
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    border-radius:2px;
+  }
+  .card:nth-child(odd){ --rot:-1.6deg; }
+  .card:nth-child(even){ --rot:1.4deg; }
+  .card:nth-child(3n){ --rot:-0.8deg; }
+
+  .card:hover{
+    transform: rotate(0deg) translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 40px -12px rgba(60,45,25,0.35);
+    z-index:5;
+  }
+
+  .card .pin{
+    position:absolute;
+    top:-9px;
+    left:50%;
+    transform:translateX(-50%);
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #f3c1b6, var(--terracotta-dark));
+    box-shadow:0 3px 5px rgba(0,0,0,0.3);
+    z-index:2;
+  }
+
+  .card img{
+    width:100%;
+    display:block;
+    aspect-ratio: 3/4;
+    object-fit:cover;
+    background:#eee;
+    border:1px solid #eee;
+  }
+
+  .card .tag{
+    position:absolute;
+    bottom:12px;
+    left:14px;
+    right:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .card .pageno{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--brown);
+  }
+  .card .pagedate{
+    font-family:'Nunito Sans';
+    font-size:0.68rem;
+    color:#9b8f78;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(30,25,18,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:3vh 3vw;
+  }
+  .lightbox.open{ display:flex; }
+
+  .lightbox-inner{
+    position:relative;
+    max-width:min(92vw, 720px);
+    max-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .lightbox img{
+    max-width:100%;
+    max-height:78vh;
+    object-fit:contain;
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+    background:#fff;
+    border-radius:2px;
+  }
+
+  .lb-caption{
+    color:#f3ead9;
+    font-family:'Caveat', cursive;
+    font-size:1.4rem;
+    margin-top:1rem;
+    text-align:center;
+  }
+
+  .lb-controls{
+    position:absolute;
+    top:50%;
+    left:0; right:0;
+    display:flex;
+    justify-content:space-between;
+    transform:translateY(-50%);
+    padding:0 1rem;
+    pointer-events:none;
+  }
+  .lb-btn{
+    pointer-events:auto;
+    background:rgba(251,244,232,0.92);
+    border:none;
+    width:46px;height:46px;
+    border-radius:50%;
+    font-size:1.3rem;
+    color:var(--brown);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,0.3);
+    transition:transform 0.15s ease;
+  }
+  .lb-btn:hover{ transform:scale(1.1); }
+
+  .lb-close{
+    position:absolute;
+    top:-46px;
+    right:0;
+    background:none;
+    border:none;
+    color:#f3ead9;
+    font-size:2rem;
+    cursor:pointer;
+    line-height:1;
+  }
+
+  .lb-count{
+    position:absolute;
+    top:-46px;
+    left:0;
+    color:#f3ead9;
+    font-family:'Nunito Sans';
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:4rem 6vw 4rem;
+    color:var(--brown);
+  }
+  footer .stamp{
+    font-family:'Caveat', cursive;
+    font-size:1.6rem;
+    color:var(--sage-dark);
+  }
+  footer .small{
+    font-size:0.78rem;
+    opacity:0.6;
+    margin-top:0.6rem;
+  }
+
+  @media (max-width:600px){
+    .binder{ width:30px; }
+    .meta-row{ gap:1.4rem; }
+    .corkboard{ grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:1.4rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="binder"></div>
+  <div class="tape t1"></div>
+  <div class="tape t2"></div>
+  <span class="eyebrow">Class XII · Accountancy</span>
+  <h1>Saathi <span class="accent">Diary</span></h1>
+  <p class="sub">Every ledger has a story — fifty-three handwritten pages of partnership, profit, and goodwill, kept safe in one place.</p>
+
+  <div class="meta-row">
+    <div class="meta-item"><span class="num">53</span><span class="lbl">Pages</span></div>
+    <div class="meta-item"><span class="num">2023</span><span class="lbl">Session</span></div>
+    <div class="meta-item"><span class="num">EN / অ</span><span class="lbl">Bilingual</span></div>
+  </div>
+
+  <div class="scroll-hint">↓ scroll the diary</div>
+</section>
+
+<div class="intro">
+  <p>This little archive holds every page exactly as it was written — dates pencilled in the margin, answers worked out twice, and a few corrections crossed out along the way. Tap any page to read it full size.</p>
+  <div class="stitch"></div>
+</div>
+
+<section class="gallery-section" id="gallery">
+  <div class="section-head">
+    <span class="kicker">The Notebook</span>
+    <h2>All 53 pages</h2>
+  </div>
+
+  <div class="corkboard" id="corkboard"></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbPrev" aria-label="Previous page">&larr;</button>
+      <button class="lb-btn" id="lbNext" aria-label="Next page">&rarr;</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="stamp">— kept with care, page by page —</div>
+  <div class="small">Saathi Notebook · Accountancy Notes · 2023</div>
+</footer>
+
+<script>
+  const TOTAL = 53;
+  const board = document.getElementById('corkboard');
+
+  const pages = Array.from({length: TOTAL}, (_, i) => {
+    const n = i + 1;
+    const padded = String(n).padStart(2, '0');
+    return {
+      n,
+      thumb: `thumbs/page-${padded}.jpg`,
+      full: `photos/page-${padded}.jpg`
+    };
+  });
+
+  pages.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.index = p.n - 1;
+    card.innerHTML = `
+      <div class="pin"></div>
+      <img src="${p.thumb}" alt="Page ${p.n}" loading="lazy">
+      <div class="tag">
+        <span class="pageno">p.${p.n}</span>
+        <span class="pagedate">Saathi</span>
+      </div>
+    `;
+    board.appendChild(card);
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbCount = document.getElementById('lbCount');
+  let current = 0;
+
+  function openLB(idx){
+    current = idx;
+    updateLB();
+    lightbox.classList.add('open');
+  }
+  function updateLB(){
+    const p = pages[current];
+    lbImg.src = p.full;
+    lbImg.alt = `Page ${p.n}`;
+    lbCaption.textContent = `Page ${p.n} of ${TOTAL}`;
+    lbCount.textContent = `${p.n} / ${TOTAL}`;
+  }
+  function closeLB(){ lightbox.classList.remove('open'); }
+  function nextLB(){ current = (current + 1) % TOTAL; updateLB(); }
+  function prevLB(){ current = (current - 1 + TOTAL) % TOTAL; updateLB(); }
+
+  board.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if(card) openLB(parseInt(card.dataset.index));
+  });
+
+  document.getElementById('lbClose').addEventListener('click', closeLB);
+  document.getElementById('lbNext').addEventListener('click', nextLB);
+  document.getElementById('lbPrev').addEventListener('click', prevLB);
+  lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLB(); });
+
+  document.addEventListener('keydown', e => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLB();
+    if(e.key === 'ArrowRight') nextLB();
+    if(e.key === 'ArrowLeft') prevLB();
+  });
+</script>
+
+</body>
+</html>
